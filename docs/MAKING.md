@@ -40,7 +40,8 @@ inspired each drawing, and its licence, is in [Credits](CREDITS.md).
   (drawn by Kedr, Kedr_bit on X): long coral hair, glasses, a black clip with AO, 55 on the sleeve. `dist/wimsy-aogo.svg`
   and `.png`, as publish.sh makes the others, and `dist/aogowimsy-avatar.png`, the AogoWimsy bot's avatar: the drawing
   at 74% on a dark disc, so Discord's round crop keeps it whole. Not on the sheets: she is not a singer.
-- `tools/make_aogo_emoji.py`: the reactions the AogoWimsy bot puts on Discord messages, one emoji for each meaning,
+- `tools/make_aogo_emoji.py`: the reactions the AogoWimsy bot puts on Discord messages, one emoji for each meaning of
+  RFC 0001's reactions (scarletnx/agent-tools),
   `emoji/wimsyaogo_<name>.svg` and its `.png` at 128 px:
 
   | Name | Meaning | Her face | The sign |
@@ -49,6 +50,8 @@ inspired each drawing, and its licence, is in [Credits](CREDITS.md).
   | `wimsyaogo_thumbsup` | agreed | a wink, a wide smile | a thumb up, white on blue |
   | `wimsyaogo_done` | done | shut in a smile, each eye a `^`, an open grin | a white check on green |
   | `wimsyaogo_no` | cannot | squeezed shut, `>` `<`, a wavy mouth, a drop of sweat | a white X on red |
+  | `wimsyaogo_working` | working on it | eyes open, looking down at the work, a short straight mouth | a white hourglass on amber |
+  | `wimsyaogo_unclear` | unclear: a question follows | eyes open, looking up and aside, a small open `o` | a white question mark on violet |
 
   Each is the whole drawing, so a reaction row still shows Wimsy's five leaves in Aogo's coral, with the sign in a disc
   ringed in white in the drawing's empty lower right, large enough to read at a reaction's 16 to 22 px. Her glasses

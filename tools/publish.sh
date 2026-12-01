@@ -110,6 +110,7 @@ emojis=wimsygena
 for who in aogo xuji gena; do
     for f in eyes thumbsup done no; do emojis="$emojis wimsy${who}_$f"; done
 done
+emojis="$emojis wimsyaogo_working wimsyaogo_unclear"  # RFC 0001's last two, Aogo's first
 for e in $emojis; do
     svg "$S/out/$e.svg" "$E/$e.svg"
     rsvg-convert -w 128 -h 128 "$E/$e.svg" -o "$E/$e.png"
