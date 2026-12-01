@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 the wimsy-dist contributors
 """make_aogo_emoji.py: the reactions the AogoWimsy bot puts on Discord messages, as emojis of Wimsy as Aogo
-(make_aogo.py), one for each meaning: eyes (seen, on it), thumbsup (agreed), done (done), no (cannot). Each is the
+(make_aogo.py), one for each meaning of RFC 0001's reactions (scarletnx/agent-tools): eyes (seen, on it), thumbsup
+(agreed), done (done), no (cannot), working (working on it), unclear (unclear: a question follows). Each is the
 whole drawing, so a reaction row still shows Wimsy's five leaves in Aogo's coral, with her face drawn heavier than
 the drawing's (larger glasses in a thicker line, thicker eyes) so that it still reads at 32 px, and the sign in a disc
 ringed in white in the drawing's empty lower right, large enough to read at a reaction's 16 to 22 px: two eyes
-glancing up at the message on dark grey, a thumb up on blue, a check on green, an X on red. Writes
+glancing up at the message on dark grey, a thumb up on blue, a check on green, an X on red, an hourglass on amber, a
+question mark on violet. Writes
 out/wimsyaogo_<name>.svg; publish.sh renders each into emoji/ at 128 px."""
 import os
 import sys
@@ -65,11 +67,16 @@ def mouth(kind):
                 'd="M 177,30 L 207,30 Q 207,52 192,52 Q 177,52 177,30 Z"/>\n'
                 f'    <path fill="{TONGUE}" '
                 'd="M 182,46.5 Q 192,40 202,46.5 Q 198,50.5 192,50.5 Q 186,50.5 182,46.5 Z"/>')
+    elif kind == "flat":  # a short straight line, intent: working
+        body = (f'<path d="M 185,40 L 199,40" fill="none" stroke="{RIM}" stroke-width="5.5" '
+                'stroke-linecap="round"/>')
+    elif kind == "o":  # a small open o, puzzled: unclear
+        body = f'<ellipse cx="192" cy="42" rx="6" ry="7.5" fill="{MOUTH}" stroke="{RIM}" stroke-width="4"/>'
     elif kind == "wobble":  # a wavy line, uneasy: sorry
         body = (f'<path d="M 179,39 Q 185.5,33 192,39 Q 198.5,45 205,39" fill="none" stroke="{RIM}" '
                 'stroke-width="5" stroke-linecap="round"/>')
     else:
-        raise ValueError(f"mouth {kind!r}: one of smile, wide, grin, wobble")
+        raise ValueError(f"mouth {kind!r}: one of smile, wide, grin, flat, o, wobble")
     return f'  <g transform="{HEAD}">\n    {body}\n  </g>\n'
 
 
@@ -119,6 +126,22 @@ def sign_x():
             'd="M -34,-34 L 34,34 M 34,-34 L -34,34"/>')
 
 
+def sign_hourglass():
+    """an hourglass, white: its two caps, the glass's outline, the sand mostly run into the lower half"""
+    return (f'<rect x="-44" y="-68" width="88" height="16" rx="7" fill="{WHITE}"/>'
+            f'<rect x="-44" y="52" width="88" height="16" rx="7" fill="{WHITE}"/>'
+            f'<path fill="none" stroke="{WHITE}" stroke-width="10" stroke-linejoin="round" '
+            'd="M -32,-52 L 32,-52 L 6,0 L 32,52 L -32,52 L -6,0 Z"/>'
+            f'<path fill="{WHITE}" d="M -24,48 L 24,48 L 0,18 Z M -14,-44 L 14,-44 L 0,-24 Z"/>')
+
+
+def sign_question():
+    """a question mark, white: the hook in one round stroke, the dot under it"""
+    return (f'<path fill="none" stroke="{WHITE}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" '
+            'd="M -30,-30 C -30,-66 30,-66 30,-30 C 30,-6 0,-2 0,22"/>'
+            f'<circle cx="0" cy="54" r="13" fill="{WHITE}"/>')
+
+
 def sign(disc, inner, note):
     cx, cy, r = DISC
     return (f'''  <!-- {note} -->
@@ -144,6 +167,12 @@ EMOJIS = (
     ("no", "cannot", "squeezed shut in apology, a wavy mouth, a drop of sweat",
      squeezed(0) + squeezed(1) + mouth("wobble") + sweat(),
      sign("#DD2E44", sign_x(), "the sign: a white X on red")),
+    ("working", "working on it", "eyes open, looking down at the work, a short straight mouth",
+     open_eye(0, (0, 5)) + open_eye(1, (0, 5)) + mouth("flat"),
+     sign("#E39B17", sign_hourglass(), "the sign: a white hourglass on amber")),
+    ("unclear", "unclear: a question follows", "eyes open, looking up and aside, a small open o",
+     open_eye(0, (5, -5)) + open_eye(1, (5, -5)) + mouth("o"),
+     sign("#7B5CD6", sign_question(), "the sign: a white question mark on violet")),
 )
 
 # her glasses, larger and heavier than the drawing's: the frame room for the open eyes, the line that reads at 32 px
